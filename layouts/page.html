@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{- $isLog := eq .Section "commits" }}
+{{- $tags := cond $isLog (slice) (partial "tags.html" .) }}
+<article class="post">
+  <header class="post-header">
+    {{- with .Parent }}<a class="back" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    <h1>{{ if $isLog }}<span class="post-no">#{{ .Params.number }}</span> {{ end }}{{ .Title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      {{- if and (not .Lastmod.IsZero) (gt (.Lastmod.Sub .Date).Hours 24) }} · 수정 {{ .Lastmod.Format "2006.01.02" }}{{ end }}
+      · {{ .ReadingTime }}분
+    </div>
+    {{- with $tags }}
+    <div class="post-tags">
+      {{- range . }}<a class="card-tag" href="{{ $.Parent.RelPermalink }}?tag={{ . | urlquery }}">#{{ . }}</a>{{ end }}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- if and (ne .Params.toc false) (gt (len .Fragments.Headings) 0) (ge .WordCount 400) }}
+  <details class="toc" open>
+    <summary>목차</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{- end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- if $isLog }}
+  {{- $commits := partial "linked-commits.html" . }}
+  <section class="linked-commits">
+    <h2>연결된 커밋 <span class="count">{{ len $commits }}</span></h2>
+    {{- if $commits }}
+    <ol class="commit-list">
+      {{- range $commits }}{{ partial "commit-item.html" . }}{{ end }}
+    </ol>
+    {{- else }}
+    <p class="hint">커밋 메시지에 <code>#{{ .Params.number }}</code> 를 넣으면 여기에 연결돼요.</p>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  <nav class="post-nav">
+    {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><span>이전 글</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span>다음 글</span>{{ .Title }}</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

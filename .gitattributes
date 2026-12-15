@@ -1,0 +1,11 @@
+# Mac / Windows 어디서 받아도 줄바꿈을 LF 로 통일
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

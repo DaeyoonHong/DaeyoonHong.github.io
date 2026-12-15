@@ -1,0 +1,7 @@
+{{ define "main" }}
+  {{- if eq .Section "commits" }}
+    {{ partial "commit-list.html" . }}
+  {{- else }}
+    {{ partial "card-list.html" . }}
+  {{- end }}
+{{ end }}

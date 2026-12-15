@@ -1,0 +1,8 @@
+{{- /* 글 번호에 연결된 커밋 목록을 돌려준다. context = Commit Log 글 */ -}}
+{{- $list := slice -}}
+{{- with .Params.number -}}
+  {{- with hugo.Data.commits -}}{{- with .posts -}}
+    {{- with index . (string $.Params.number) }}{{ $list = . }}{{ end -}}
+  {{- end -}}{{- end -}}
+{{- end -}}
+{{- return $list -}}

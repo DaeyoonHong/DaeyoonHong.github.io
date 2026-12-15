@@ -1,0 +1,63 @@
+baseURL = "https://daeyoonhong.github.io/"
+locale = "ko-KR"
+defaultContentLanguage = "ko"
+title = "Daeyoon Hong"
+timeZone = "Asia/Seoul"
+hasCJKLanguage = true          # 한글 글자 수·읽는 시간 계산을 정확하게
+summaryLength = 60
+enableRobotsTXT = true
+
+# 태그는 화면 안에서 필터로만 쓰므로 /tags/ 페이지는 만들지 않는다.
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["HTML", "JSON", "RSS"]   # JSON = 검색 인덱스 (/index.json)
+  section = ["HTML", "RSS"]
+
+[module.hugoVersion]
+  min = "0.158.0"
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.highlight]
+  style = "github-dark"
+  noClasses = true
+  lineNos = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[params]
+  author = "Daeyoon Hong"
+  description = "소프트웨어 엔지니어링 기록"
+  # 프로필 이미지. static/images/ 에 파일을 넣고 "/images/avatar.png" 처럼 바꿔도 된다.
+  avatar = "https://github.com/DaeyoonHong.png"
+  github = "DaeyoonHong"
+
+  # 좌상단 페이지 전환 탭. name(표시 이름)은 임시이므로 자유롭게 바꿔도 된다.
+  # key 는 content/ 아래 폴더 이름과 같아야 한다.
+  [[params.tabs]]
+    key = "blog"
+    name = "Blog"
+    url = "/blog/"
+  [[params.tabs]]
+    key = "wiki"
+    name = "Wiki"
+    url = "/wiki/"
+  [[params.tabs]]
+    key = "commits"
+    name = "Commit Log"
+    url = "/commits/"
+
+  # Commit Log 연동 설정
+  # 아래 저장소들의 커밋 중 메시지에 "#번호" 가 있는 커밋을
+  # 같은 number 를 가진 Commit Log 글(content/commits/)에 연결한다.
+  # 블로그 저장소가 아니라, 내가 개발하는 사이드 프로젝트 저장소들을 적는다.
+  [params.commitLog]
+    repos = [
+      # "DaeyoonHong/my-side-project",
+      # "some-org/team-project",
+    ]
+    scanPerRepo = 300      # 저장소마다 최근 몇 개의 커밋까지 훑어볼지
+    skipMerges = true      # merge 커밋 제외
+    timezone = "Asia/Seoul"

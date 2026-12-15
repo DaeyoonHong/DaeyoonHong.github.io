@@ -1,0 +1,8 @@
+{{- /* 현재 페이지가 어느 페이지(Blog/Wiki/Commit Log/Resume)에 속하는지 돌려준다. 색상 테마와 탭 활성화에 쓴다. */ -}}
+{{- $key := "blog" -}}
+{{- if in (slice "blog" "wiki" "commits") .Section -}}
+  {{- $key = .Section -}}
+{{- else if eq .Layout "resume" -}}
+  {{- $key = "resume" -}}
+{{- end -}}
+{{- return $key -}}

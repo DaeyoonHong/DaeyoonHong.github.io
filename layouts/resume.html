@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="post resume">
+  <header class="post-header">
+    <div class="resume-head">
+      {{- with site.Params.avatar }}<img class="resume-avatar" src="{{ . | relURL }}" alt="" width="96" height="96" onerror="this.remove()">{{ end }}
+      <h1>{{ .Title }}</h1>
+    </div>
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

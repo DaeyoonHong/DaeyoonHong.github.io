@@ -1,0 +1,4 @@
+{{- /* 첫 화면 = Blog 페이지 */ -}}
+{{ define "main" }}
+  {{ partial "card-list.html" (site.GetPage "/blog") }}
+{{ end }}

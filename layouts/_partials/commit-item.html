@@ -1,0 +1,31 @@
+{{- /* 커밋 한 건. context = data/commits.json 의 커밋 객체 */ -}}
+{{- $t := time.AsTime .date }}
+<li class="commit" id="c-{{ substr .sha 0 7 }}">
+  <details>
+    <summary>
+      <span class="c-date">{{ $t.Format "2006-01-02 15:04" }}</span>
+      <span class="c-repo">{{ .repo_name }}</span>
+      <span class="c-msg">{{ .title }}</span>
+      <span class="c-stat"><span class="add">+{{ .additions }}</span> <span class="del">−{{ .deletions }}</span></span>
+    </summary>
+    <div class="c-body">
+      {{- with .body }}<pre class="c-message">{{ . }}</pre>{{ end }}
+      <p class="c-meta">
+        {{ .repo }} · <code>{{ substr .sha 0 7 }}</code> · {{ .author }} ·
+        <a href="{{ .url }}" target="_blank" rel="noopener">GitHub 에서 보기 ↗</a>
+      </p>
+      {{- with .files }}
+      <ul class="c-files">
+        {{- range . }}
+        <li>
+          <span class="f-status f-{{ .status }}">{{ .status }}</span>
+          <code class="f-name">{{ .filename }}</code>
+          <span class="c-stat"><span class="add">+{{ .additions }}</span> <span class="del">−{{ .deletions }}</span></span>
+        </li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{- with .files_truncated }}<p class="c-meta">… 외 {{ . }}개 파일</p>{{ end }}
+    </div>
+  </details>
+</li>

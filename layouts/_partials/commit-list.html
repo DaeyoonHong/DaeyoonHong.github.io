@@ -1,0 +1,35 @@
+{{- /* Commit Log 목록: 번호가 붙은 작업 기록 글을 글 목록 형식으로. 태그 없음. */ -}}
+{{- $pages := sort .RegularPages "Params.number" "desc" }}
+<section class="page-intro">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+</section>
+
+{{- if $pages }}
+<ol class="log-list">
+  {{- range $pages }}
+  {{- $commits := partial "linked-commits.html" . }}
+  {{- $repos := slice }}
+  {{- range $commits }}{{ $repos = $repos | append .repo_name }}{{ end }}
+  {{- range .Params.repos }}{{ $repos = $repos | append (path.Base .) }}{{ end }}
+  {{- $last := .Date }}
+  {{- with $commits }}{{ $last = time.AsTime (index . 0).date }}{{ end }}
+  <li class="log-item">
+    <a href="{{ .RelPermalink }}">
+      <span class="log-no">#{{ .Params.number }}</span>
+      <span class="log-main">
+        <span class="log-title">{{ .Title }}</span>
+        {{- with .Description }}<span class="log-desc">{{ . }}</span>{{ end }}
+      </span>
+      <span class="log-meta">
+        {{- with $repos | uniq }}<span class="log-repos">{{ delimit . ", " }}</span>{{ end }}
+        <span>커밋 {{ len $commits }}</span>
+        <time>{{ $last.Format "2006.01.02" }}</time>
+      </span>
+    </a>
+  </li>
+  {{- end }}
+</ol>
+{{- else }}
+<p class="empty">아직 작업 기록이 없어요.</p>
+{{- end }}

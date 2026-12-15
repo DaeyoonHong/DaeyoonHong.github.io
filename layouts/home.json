@@ -1,0 +1,23 @@
+{{- /* 검색 인덱스 (/index.json): Blog, Wiki, Commit Log 를 한 번에 검색한다 */ -}}
+{{- $items := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "blog" "wiki" "commits") -}}
+  {{- $isLog := eq .Section "commits" -}}
+  {{- $extra := "" -}}
+  {{- $title := .Title -}}
+  {{- if $isLog -}}
+    {{- $title = printf "#%v %s" .Params.number .Title -}}
+    {{- range partial "linked-commits.html" . -}}
+      {{- $extra = printf "%s %s %s %s" $extra .title .repo_name (.body | default "") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict
+      "title" $title
+      "url" .RelPermalink
+      "section" .Section
+      "tags" (cond $isLog (slice) (partial "tags.html" .))
+      "date" (.Date.Format "2006-01-02")
+      "desc" (.Description | default (.Summary | plainify | truncate 140))
+      "content" (printf "%s %s" (.Plain | truncate 4000 "") $extra)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

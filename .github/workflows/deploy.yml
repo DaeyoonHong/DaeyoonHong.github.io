@@ -1,0 +1,73 @@
+# main 브랜치에 push 하면 Hugo 로 빌드해서 GitHub Pages 에 배포한다.
+# 매일 한 번 자동 실행해서 Commit Log 도 최신으로 갱신한다.
+name: Deploy blog
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 21 * * *"   # 매일 06:17 (한국 시간)
+  workflow_dispatch:         # Actions 탭에서 수동 실행 버튼
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.172.1   # 로컬에서 쓰는 버전과 맞춰 두면 결과가 같다
+      TZ: Asia/Seoul
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Sync Commit Log
+        env:
+          # 비공개 저장소의 커밋도 보여주려면 COMMIT_LOG_TOKEN 시크릿을 추가한다 (README 참고)
+          GITHUB_TOKEN: ${{ secrets.COMMIT_LOG_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_commits.py
+
+      - name: Install Hugo
+        run: |
+          wget -q -O "${{ runner.temp }}/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+          hugo version
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

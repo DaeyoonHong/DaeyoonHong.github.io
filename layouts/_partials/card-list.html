@@ -1,0 +1,49 @@
+{{- /* Blog / Wiki 공통: 카드 목록 + 상단 태그 필터. context = 섹션 페이지 */ -}}
+{{- $section := . }}
+{{- $pages := .RegularPages.ByDate.Reverse }}
+
+{{- $all := slice }}
+{{- range $pages }}{{ $all = $all | append (partial "tags.html" .) }}{{ end }}
+{{- $counts := dict }}
+{{- range $all }}{{ $counts = merge $counts (dict . (add (index $counts . | default 0) 1)) }}{{ end }}
+{{- $tags := $all | uniq | sort }}
+
+<section class="page-intro">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+</section>
+
+{{- with $tags }}
+<div class="tag-filter" role="toolbar" aria-label="태그 필터">
+  <button type="button" class="tag-chip active" data-tag="">전체 <span class="count">{{ len $pages }}</span></button>
+  {{- range . }}
+  <button type="button" class="tag-chip" data-tag="{{ . }}">#{{ . }} <span class="count">{{ index $counts . }}</span></button>
+  {{- end }}
+</div>
+{{- end }}
+
+{{- if $pages }}
+<div class="card-grid">
+  {{- range $pages }}
+  {{- $t := partial "tags.html" . }}
+  <article class="card" data-tags="{{ delimit $t "," }}">
+    <a class="card-link" href="{{ .RelPermalink }}">
+      {{- with .Params.cover }}<div class="card-cover"><img src="{{ . | relURL }}" alt="" loading="lazy"></div>{{ end }}
+      <div class="card-body">
+        <h2 class="card-title">{{ .Title }}</h2>
+        <p class="card-summary">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
+      </div>
+    </a>
+    <div class="card-foot">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      {{- with $t }}
+      <span class="card-tags">{{ range . }}<a href="?tag={{ . | urlquery }}" class="card-tag" data-tag="{{ . }}">#{{ . }}</a>{{ end }}</span>
+      {{- end }}
+    </div>
+  </article>
+  {{- end }}
+</div>
+<p class="empty filter-empty" hidden>이 태그를 가진 글이 없어요.</p>
+{{- else }}
+<p class="empty">아직 글이 없어요.</p>
+{{- end }}

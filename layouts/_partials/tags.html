@@ -1,0 +1,6 @@
+{{- /* 글의 태그를 소문자로 정리해 slice 로 돌려준다. */ -}}
+{{- $t := slice -}}
+{{- range .Params.tags -}}
+  {{- $t = $t | append (lower (trim . " ")) -}}
+{{- end -}}
+{{- return ($t | uniq) -}}
