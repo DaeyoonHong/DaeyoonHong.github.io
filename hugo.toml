@@ -55,7 +55,7 @@ disableKinds = ["taxonomy", "term"]
   # 블로그 저장소가 아니라, 내가 개발하는 사이드 프로젝트 저장소들을 적는다.
   [params.commitLog]
     repos = [
-      # "DaeyoonHong/my-side-project",
+      "DaeyoonHong/BLDC",
       # "some-org/team-project",
     ]
     scanPerRepo = 300      # 저장소마다 최근 몇 개의 커밋까지 훑어볼지
