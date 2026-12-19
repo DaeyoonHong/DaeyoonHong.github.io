@@ -1,6 +1,10 @@
 {{- /* Blog / Wiki 공통: 카드 목록 + 상단 태그 필터. context = 섹션 페이지 */ -}}
 {{- $section := . }}
-{{- $pages := .RegularPages.ByDate.Reverse }}
+{{- /* front matter 에 pinned: true 인 글은 항상 맨 앞에 두고 카드에 옅은 음영을 준다 */ -}}
+{{- $byDate := .RegularPages.ByDate.Reverse }}
+{{- $pages := slice }}
+{{- range where $byDate "Params.pinned" true }}{{ $pages = $pages | append . }}{{ end }}
+{{- range $byDate }}{{ if not .Params.pinned }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
 
 {{- $all := slice }}
 {{- range $pages }}{{ $all = $all | append (partial "tags.html" .) }}{{ end }}
@@ -26,7 +30,7 @@
 <div class="card-grid">
   {{- range $pages }}
   {{- $t := partial "tags.html" . }}
-  <article class="card" data-tags="{{ delimit $t "," }}">
+  <article class="card{{ if .Params.pinned }} pinned{{ end }}" data-tags="{{ delimit $t "," }}">
     <a class="card-link" href="{{ .RelPermalink }}">
       {{- with .Params.cover }}<div class="card-cover"><img src="{{ . | relURL }}" alt="" loading="lazy"></div>{{ end }}
       <div class="card-body">

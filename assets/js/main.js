@@ -1,4 +1,4 @@
-/* 블로그 동작: 다크모드 전환, 태그 필터, 전체 검색, Commit Log 앵커 */
+/* 블로그 동작: 다크모드 전환, 댓글, 태그 필터, 전체 검색, Commit Log 앵커 */
 (function () {
   "use strict";
 
@@ -10,7 +10,37 @@
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
+      setGiscusTheme(next);
     });
+  }
+
+  /* 댓글(giscus) 테마를 사이트 테마에 맞춘다 */
+  function setGiscusTheme(theme) {
+    var frame = document.querySelector("iframe.giscus-frame");
+    if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, "https://giscus.app");
+  }
+  var comments = document.getElementById("comments");
+  if (comments) {
+    var g = document.createElement("script");
+    g.src = "https://giscus.app/client.js";
+    g.async = true;
+    g.crossOrigin = "anonymous";
+    var attrs = {
+      "data-repo": comments.dataset.repo,
+      "data-repo-id": comments.dataset.repoId,
+      "data-category": comments.dataset.category,
+      "data-category-id": comments.dataset.categoryId,
+      "data-mapping": "pathname",
+      "data-strict": "1",
+      "data-reactions-enabled": "1",
+      "data-emit-metadata": "0",
+      "data-input-position": "top",
+      "data-theme": root.getAttribute("data-theme") === "dark" ? "dark" : "light",
+      "data-lang": "ko",
+      "data-loading": "lazy"
+    };
+    Object.keys(attrs).forEach(function (k) { g.setAttribute(k, attrs[k]); });
+    comments.appendChild(g);
   }
 
   /* ---------- 2. 태그 필터 (Blog / Wiki 는 태그, Commit Log 는 저장소) ---------- */

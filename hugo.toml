@@ -49,6 +49,16 @@ disableKinds = ["taxonomy", "term"]
     name = "Commit Log"
     url = "/commits/"
 
+  # 댓글 (giscus: GitHub Discussions 에 댓글이 저장된다)
+  # 필요한 것: 저장소 Discussions 켜기 + giscus 앱 설치 (https://github.com/apps/giscus)
+  # categoryId 는 https://giscus.app 에서 저장소를 입력하면 나온다. 비어 있으면 댓글 창이 안 보인다.
+  [params.comments]
+    enabled = true
+    repo = "DaeyoonHong/DaeyoonHong.github.io"
+    repoId = "R_kgDOWUY3Ug"
+    category = "Announcements"
+    categoryId = ""
+
   # Commit Log 연동 설정
   # 아래 저장소들의 커밋 중 메시지에 "#번호" 가 있는 커밋을
   # 같은 number 를 가진 Commit Log 글(content/commits/)에 연결한다.
