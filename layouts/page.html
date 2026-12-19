@@ -9,7 +9,6 @@
     <div class="post-meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
       {{- if and (not .Lastmod.IsZero) (gt (.Lastmod.Sub .Date).Hours 24) }} · 수정 {{ .Lastmod.Format "2006.01.02" }}{{ end }}
-      · {{ .ReadingTime }}분
     </div>
     {{- with $tags }}
     <div class="post-tags">
