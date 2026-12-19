@@ -36,11 +36,17 @@
       "data-emit-metadata": "0",
       "data-input-position": "top",
       "data-theme": root.getAttribute("data-theme") === "dark" ? "dark" : "light",
-      "data-lang": "ko",
-      "data-loading": "lazy"
+      "data-lang": "ko"
+      // data-loading="lazy" 는 쓰지 않는다: 화면에 들어온 뒤에야 불러오기 시작해 늦게 뜬다
     };
     Object.keys(attrs).forEach(function (k) { g.setAttribute(k, attrs[k]); });
     comments.appendChild(g);
+    // giscus 가 첫 메시지를 보내면 (= 댓글 창 준비 완료) 로딩 안내를 지운다
+    window.addEventListener("message", function onGiscus(e) {
+      if (e.origin !== "https://giscus.app" || !(e.data && e.data.giscus)) return;
+      comments.classList.add("loaded");
+      window.removeEventListener("message", onGiscus);
+    });
   }
 
   /* ---------- 2. 태그 필터 (Blog / Wiki 는 태그, Commit Log 는 저장소) ---------- */
