@@ -1,0 +1,12 @@
+{{- /* giscus 댓글 (GitHub Discussions). 설정: hugo.toml [params.comments]
+       categoryId 가 비어 있으면 아무것도 그리지 않는다. 글에서 끄려면 front matter 에 comments: false
+       실제 giscus 스크립트는 assets/js/main.js 가 현재 테마(라이트/다크)를 넣어서 붙인다. */ -}}
+{{- with site.Params.comments }}
+{{- if and .enabled .repoId .categoryId (ne $.Params.comments false) }}
+<section class="comments" id="comments"
+  data-repo="{{ .repo }}"
+  data-repo-id="{{ .repoId }}"
+  data-category="{{ .category }}"
+  data-category-id="{{ .categoryId }}"></section>
+{{- end }}
+{{- end }}

@@ -46,5 +46,7 @@
     {{- with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><span>이전 글</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
     {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span>다음 글</span>{{ .Title }}</a>{{ end }}
   </nav>
+
+  {{ partial "comments.html" . }}
 </article>
 {{ end }}
