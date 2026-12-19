@@ -57,7 +57,7 @@ disableKinds = ["taxonomy", "term"]
     repo = "DaeyoonHong/DaeyoonHong.github.io"
     repoId = "R_kgDOWUY3Ug"
     category = "Announcements"
-    categoryId = ""
+    categoryId = "DIC_kwDOWUY3Us4DN2tv"   # Announcements
 
   # Commit Log 연동 설정
   # 아래 저장소들의 커밋 중 메시지에 "#번호" 가 있는 커밋을
