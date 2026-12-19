@@ -298,4 +298,6 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 2px; }
 }
 
 /* ---------- 댓글 (giscus) ---------- */
-.comments { margin-top: 48px; }
+.comments { margin-top: 48px; min-height: 160px; }
+.comments-loading { margin: 0; padding: 24px 0; text-align: center; font-size: 14px; color: var(--muted); }
+.comments.loaded .comments-loading { display: none; }

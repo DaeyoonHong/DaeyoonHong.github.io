@@ -26,6 +26,9 @@
     })();
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  {{- if and .IsPage (in (slice "blog" "wiki" "commits") .Section) site.Params.comments.categoryId (ne .Params.comments false) }}
+  <link rel="preconnect" href="https://giscus.app">  {{/* 댓글(giscus) 서버에 미리 연결 */}}
+  {{- end }}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
