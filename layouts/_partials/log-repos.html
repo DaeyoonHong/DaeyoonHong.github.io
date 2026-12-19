@@ -1,0 +1,5 @@
+{{- /* Commit Log 글의 저장소 이름을 slice 로 돌려준다 (연결된 커밋 + front matter repos). context = Commit Log 글 */ -}}
+{{- $r := slice -}}
+{{- range partial "linked-commits.html" . }}{{ $r = $r | append .repo_name }}{{ end -}}
+{{- range .Params.repos }}{{ $r = $r | append (path.Base .) }}{{ end -}}
+{{- return ($r | uniq) -}}

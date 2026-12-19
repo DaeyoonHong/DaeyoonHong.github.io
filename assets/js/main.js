@@ -13,9 +13,9 @@
     });
   }
 
-  /* ---------- 2. 태그 필터 (Blog / Wiki) ---------- */
+  /* ---------- 2. 태그 필터 (Blog / Wiki 는 태그, Commit Log 는 저장소) ---------- */
   var chips = Array.prototype.slice.call(document.querySelectorAll(".tag-chip"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card, .log-item"));
   var emptyMsg = document.querySelector(".filter-empty");
 
   function applyTag(tag, pushState) {

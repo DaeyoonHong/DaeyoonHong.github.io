@@ -1,20 +1,42 @@
-{{- /* Commit Log 목록: 번호가 붙은 작업 기록 글을 글 목록 형식으로. 태그 없음. */ -}}
+{{- /* Commit Log 목록: 번호가 붙은 작업 기록 글을 글 목록 형식으로.
+       직접 붙이는 태그는 없고, 상단 필터는 저장소별로 나눈다 (Blog / Wiki 태그 필터와 같은 동작). */ -}}
 {{- $pages := sort .RegularPages "Params.number" "desc" }}
+
+{{- /* 저장소별 글 수. 필터 키는 소문자, 표시는 원래 이름 */ -}}
+{{- $counts := dict }}
+{{- $names := dict }}
+{{- range $pages }}
+  {{- range partial "log-repos.html" . }}
+    {{- $k := lower . }}
+    {{- $counts = merge $counts (dict $k (add (index $counts $k | default 0) 1)) }}
+    {{- $names = merge $names (dict $k .) }}
+  {{- end }}
+{{- end }}
+
 <section class="page-intro">
   <h1>{{ .Title }}</h1>
   {{- with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
 </section>
 
+{{- with $names }}
+<div class="tag-filter" role="toolbar" aria-label="저장소 필터">
+  <button type="button" class="tag-chip active" data-tag="">전체 <span class="count">{{ len $pages }}</span></button>
+  {{- range $k, $name := . }}
+  <button type="button" class="tag-chip" data-tag="{{ $k }}">{{ $name }} <span class="count">{{ index $counts $k }}</span></button>
+  {{- end }}
+</div>
+{{- end }}
+
 {{- if $pages }}
 <ol class="log-list">
   {{- range $pages }}
   {{- $commits := partial "linked-commits.html" . }}
-  {{- $repos := slice }}
-  {{- range $commits }}{{ $repos = $repos | append .repo_name }}{{ end }}
-  {{- range .Params.repos }}{{ $repos = $repos | append (path.Base .) }}{{ end }}
+  {{- $repos := partial "log-repos.html" . }}
+  {{- $keys := slice }}
+  {{- range $repos }}{{ $keys = $keys | append (lower .) }}{{ end }}
   {{- $last := .Date }}
   {{- with $commits }}{{ $last = time.AsTime (index . 0).date }}{{ end }}
-  <li class="log-item">
+  <li class="log-item" data-tags="{{ delimit $keys "," }}">
     <a href="{{ .RelPermalink }}">
       <span class="log-no">#{{ .Params.number }}</span>
       <span class="log-main">
@@ -22,7 +44,7 @@
         {{- with .Description }}<span class="log-desc">{{ . }}</span>{{ end }}
       </span>
       <span class="log-meta">
-        {{- with $repos | uniq }}<span class="log-repos">{{ delimit . ", " }}</span>{{ end }}
+        {{- with $repos }}<span class="log-repos">{{ delimit . ", " }}</span>{{ end }}
         <span>커밋 {{ len $commits }}</span>
         <time>{{ $last.Format "2006.01.02" }}</time>
       </span>
@@ -30,6 +52,7 @@
   </li>
   {{- end }}
 </ol>
+<p class="empty filter-empty" hidden>이 저장소의 작업 기록이 없어요.</p>
 {{- else }}
 <p class="empty">아직 작업 기록이 없어요.</p>
 {{- end }}
